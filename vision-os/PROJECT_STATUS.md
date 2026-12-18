@@ -14,6 +14,8 @@
 - `bootlog` รายงานสัดส่วนอักขระที่อ่านได้ และเตือนเมื่อ baud ผิด
 - แผนตรวจฮาร์ดแวร์, แผนสำรอง/กู้คืน + Gate 7 ข้อ, แผนวิเคราะห์ OS/SDK, สถาปัตยกรรม, ADR 3 ฉบับ
 
+- วิเคราะห์เส้นทาง USB 2.0 (`docs/USB_ANALYSIS.md`) — ยังไม่ได้ทดสอบกับเครื่อง
+
 ## Tests
 - `python -m unittest discover -s tests -v` → 20 tests OK (mock HTTP/RTSP/TCP บน 127.0.0.1)
 - ครอบคลุม: ปฏิเสธ IP สาธารณะ, ไม่เคย POST, ไม่เรียก URL reboot/upgrade/reset/calibrate/set*, ฟอร์มอันตรายถูก flag รวมถึง hidden `cmd=sysreset`, RTSP digest auth + หยุดส่งรหัสหลังล้มเหลว, ONVIF ปฏิเสธ operation ที่ไม่ใช่ Get*, parse boot log/mtdparts, uImage CRC/squashfs, backup receive+verify

@@ -83,7 +83,7 @@
 | H-010 | จอ LCD | รุ่น/ความละเอียด/interface ไม่ทราบ | U | อ่านรหัสบนสายแพ/ด้านหลัง panel; `/sys/class/graphics/fb0/virtual_size`, `/proc/umap/vo` |
 | H-011 | Touch | คอนเนกเตอร์ CTP ไม่ติดตั้ง | H | ตรวจด้วยตา + `/dev/input` |
 | H-012 | Audio | SPK_L, SPK_R, MIC, ลำโพงภายใน | C (silkscreen) | `/proc/umap/ai`, `/proc/umap/ao` |
-| H-013 | USB | ป้าย G, DM, DP, V | C (ป้าย) / U (Host/Device, แรงดัน) | วัด V ตอนเปิดเครื่อง; `/sys/class/udc` |
+| H-013 | USB | พอร์ต USB 2.0 ออกภายนอก (ผู้ใช้ยืนยัน), ป้าย G/DM/DP/V | C (มีพอร์ต) / U (Host/Device, แรงดัน, driver) | วัด V ตอนเปิดเครื่อง; `/sys/class/udc`; ดู `docs/USB_ANALYSIS.md` |
 | H-014 | Power | 12V/GND บนบอร์ด | C | silkscreen |
 | H-015 | Adapter | SW-025, 12 V 2 A, 24 W | C | ภาพป้าย adapter (อ้างใน PWK-HAI handover §3.2) |
 | H-016 | UART | แพด T/R/G ใกล้ MIC/CPU | H | วัดแรงดัน (ดู HARDWARE_INSPECTION.md §2) |
@@ -108,3 +108,4 @@
 | วันที่ | ID | จาก → ถึง | หลักฐาน |
 |---|---|---|---|
 | 2026-12-18 | ทั้งหมด | สร้างทะเบียน | Handover + ภาพหน้าจอ 3 ภาพ |
+| 2026-12-18 | H-013 | U → C (มีพอร์ต USB 2.0) | ผู้ใช้แจ้ง |

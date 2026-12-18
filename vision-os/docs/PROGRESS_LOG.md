@@ -14,3 +14,8 @@
 - เพิ่ม `tools/windows/Capture-UartLog.ps1`: เปิด COM port แบบรับอย่างเดียว (ไม่เรียก Write, DTR/RTS ปิด), บันทึก raw + text + SHA256SUMS ลง `evidence/`, เตือนเมื่อ baud น่าจะผิด
 - `bootlog` เพิ่ม `printable_ratio` + คำเตือน; tests 20 รายการผ่าน
 - ยังไม่มี boot log จากเครื่องจริง
+
+## 2026-12-18 — วิเคราะห์ USB 2.0
+- ผู้ใช้ยืนยันว่ามีพอร์ต USB 2.0 → H-013 บางส่วนเป็น C
+- เพิ่ม `docs/USB_ANALYSIS.md`: บทบาท Host/Device, U-Boot, เส้นทางอัปเกรด L0–L5, การทดสอบ U-1..U-4, ข้อห้าม
+- เสนอ A-002 (เสียบ USB stick เปล่าระหว่างบันทึก UART) รออนุมัติ
