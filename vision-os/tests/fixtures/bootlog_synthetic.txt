@@ -1,0 +1,23 @@
+SYNTHETIC BOOT LOG FOR UNIT TESTS - NOT FROM THE REAL DEVICE
+
+U-Boot 2016.11 (Jun 08 2020 - 10:00:00 +0800)hi3516dv300
+DRAM:  1 GiB
+SPI Nor:  Check Flash Memory Controller v100 ... Found
+SPI Nor ID Table Version 1.0
+SPI Nor(cs 0) ID: 0xc2 0x20 0x18
+Hit any key to stop autoboot:  0
+## Booting kernel from Legacy Image at 82000000 ...
+Linux version 4.9.37 (builder@host) (gcc version 6.3.0 (HC&C V100R002C00B032_20190114) ) #1 SMP Mon Jun 8 10:00:00 CST 2020
+CPU: ARMv7 Processor [410fc075] revision 5 (ARMv7), cr=10c5387d
+Machine model: Hisilicon HI3516DV300 DEMO Board
+Kernel command line: mem=512M console=ttyAMA0,115200 clk_ignore_unused root=/dev/mtdblock2 rootfstype=squashfs mtdparts=hi_sfc:1M(boot),4M(kernel),8M(rootfs),3M(app)
+Memory: 498000K/524288K available
+VFS: Mounted root (squashfs filesystem) readonly on device 31:2.
+hi3516dv300_sys: module loaded
+imx307 sensor init ok
+hifb: fb0 1080x1920
+(none) login:
+mtd0: 00100000 00010000 "boot"
+mtd1: 00400000 00010000 "kernel"
+mtd2: 00800000 00010000 "rootfs"
+mtd3: 00300000 00010000 "app"

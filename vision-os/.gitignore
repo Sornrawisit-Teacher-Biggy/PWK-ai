@@ -1,0 +1,10 @@
+# Raw evidence and private data never go into this public repository (ADR-0003)
+evidence/*
+!evidence/README.md
+private/
+*.bin
+*.img
+*.ifu
+*.dump
+__pycache__/
+*.pyc
