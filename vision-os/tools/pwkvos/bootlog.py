@@ -103,16 +103,29 @@ def analyze(text: str) -> Dict[str, object]:
     return result
 
 
+def printable_ratio(data: bytes) -> float:
+    """Share of bytes that are printable ASCII or tab/CR/LF. Low values mean a wrong baud rate."""
+    if not data:
+        return 0.0
+    ok = sum(1 for b in data if 32 <= b <= 126 or b in (9, 10, 13))
+    return round(ok / len(data), 3)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Parse a UART boot log / shell inventory capture (offline)")
     ap.add_argument("logfile")
     ap.add_argument("--evidence-dir")
     args = ap.parse_args(argv)
     path = Path(args.logfile)
-    text = path.read_bytes().decode("utf-8", "replace")
+    data = path.read_bytes()
+    text = data.decode("utf-8", "replace")
     ev = Evidence("bootlog", args.evidence_dir)
     result = analyze(text)
-    result["source"] = {"file": path.name, "sha256": sha256_file(path), "bytes": path.stat().st_size}
+    result["source"] = {"file": path.name, "sha256": sha256_file(path), "bytes": len(data)}
+    result["printable_ratio"] = printable_ratio(data)
+    if result["printable_ratio"] < 0.85:
+        result["warning"] = "text looks garbled: capture again with another baud rate"
+        ev.log(f"WARNING printable ratio {result['printable_ratio']} -> baud rate probably wrong")
     for key, vals in result["facts"].items():
         ev.log(f"{key:<16} {vals[0]}" + (f"  (+{len(vals) - 1} more)" if len(vals) > 1 else ""))
     for p in result.get("partitions_from_cmdline", []):

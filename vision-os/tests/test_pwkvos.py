@@ -258,6 +258,11 @@ class BootlogTests(unittest.TestCase):
         self.assertEqual(res["flash_total_bytes_from_proc_mtd"], 16 * 1024 * 1024)
         self.assertIn("boot_interrupt", res["facts"])
 
+    def test_printable_ratio(self):
+        self.assertEqual(bootlog.printable_ratio(b"U-Boot 2016.11\r\n"), 1.0)
+        self.assertLess(bootlog.printable_ratio(bytes(range(128, 256))), 0.1)
+        self.assertEqual(bootlog.printable_ratio(b""), 0.0)
+
     def test_mtdparts_variants(self):
         parts = bootlog.parse_mtdparts("mtdparts=hi_sfc:512K(boot)ro,64K@0x80000(env),-(rest)")
         self.assertTrue(parts[0]["read_only"])
