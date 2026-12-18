@@ -258,6 +258,18 @@ class BootlogTests(unittest.TestCase):
         self.assertEqual(res["flash_total_bytes_from_proc_mtd"], 16 * 1024 * 1024)
         self.assertIn("boot_interrupt", res["facts"])
 
+    def test_usb_hotplug_detection(self):
+        log = ("### PWKVOS-MARK USB_INSERTED t=95.2s ###\n"
+               "usb 1-1: new high-speed USB device number 2 using xhci-hcd\n"
+               "usb-storage 1-1:1.0: USB Mass Storage device detected\n"
+               "scsi0 : usb-storage 1-1:1.0\n sda: sda1\n"
+               "### PWKVOS-MARK USB_REMOVED t=160.0s ###\nusb 1-1: USB disconnect, device number 2\n")
+        res = bootlog.analyze(log)
+        self.assertTrue(res["usb_role_hint"].startswith("host: device enumerated"))
+        self.assertEqual(len(res["facts"]["pwkvos_marks"]), 2)
+        self.assertEqual(bootlog.analyze("### PWKVOS-MARK USB_INSERTED t=1s ###")["usb_role_hint"][:13],
+                         "no USB enumer")
+
     def test_printable_ratio(self):
         self.assertEqual(bootlog.printable_ratio(b"U-Boot 2016.11\r\n"), 1.0)
         self.assertLess(bootlog.printable_ratio(bytes(range(128, 256))), 0.1)

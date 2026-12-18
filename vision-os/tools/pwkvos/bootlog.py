@@ -31,6 +31,10 @@ PATTERNS = {
     "emmc": [r"(mmcblk\d[^\r\n]*\d+\s*(?:MiB|GiB)[^\r\n]*)", r"(mmc\d: new [^\r\n]+)"],
     "dram": [r"(DRAM:\s*[^\r\n]+)", r"(Memory:\s*\d+[KM][^\r\n]*)", r"MemTotal:\s*([^\r\n]+)"],
     "ethernet": [r"(higmac[^\r\n]+)", r"(eth\d: [^\r\n]*(?:link|PHY)[^\r\n]*)", r"(hieth[^\r\n]+)"],
+    "usb_storage": [r"(usb-storage[^\r\n]+)", r"(scsi\d+ ?:[^\r\n]+)", r"(\bsd[a-z]: [^\r\n]+)",
+                    r"(FAT-fs[^\r\n]+)", r"(\[sd[a-z]\][^\r\n]+)"],
+    "usb_hotplug": [r"(usb \d-[\d.]+: (?:new|USB disconnect)[^\r\n]*)", r"(hub \d-[\d.]+:[^\r\n]+)"],
+    "pwkvos_marks": [r"(### PWKVOS-MARK [^#]+###)"],
     "usb": [r"(usb \d-\d[^\r\n]+)", r"(xhci[^\r\n]+)", r"(ehci[^\r\n]+)", r"(udc[^\r\n]+)", r"(gadget[^\r\n]+)"],
     "display": [r"(hifb[^\r\n]+)", r"(/dev/fb\d[^\r\n]*)", r"(mipi_tx[^\r\n]+)", r"(lcd[^\r\n]+)", r"(virtual_size[^\r\n]*)"],
     "sensor": [r"(sensor[^\r\n]*(?:imx|sc\d|gc\d|ov\d|os\d)[^\r\n]*)", r"\b((?:imx|sc|gc|ov|os)\d{3,4}[a-z]?)\b"],
@@ -99,8 +103,24 @@ def analyze(text: str) -> Dict[str, object]:
     if mtd:
         result["proc_mtd"] = mtd
         result["flash_total_bytes_from_proc_mtd"] = sum(r["size"] for r in mtd)
+    result["usb_role_hint"] = usb_role_hint(facts)
     result["soc_normalized"] = sorted({s.lower() for s in facts.get("soc", [])})
     return result
+
+
+def usb_role_hint(facts: Dict[str, List[str]]) -> str:
+    """Summarize what the log says about the external USB port (evidence-based hint only)."""
+    hot = " ".join(facts.get("usb_hotplug", []))
+    sto = " ".join(facts.get("usb_storage", []))
+    if "new" in hot and ("sd" in sto or "usb-storage" in sto):
+        return "host: device enumerated USB stick and usb-storage/sd driver responded"
+    if "new" in hot:
+        return "host: USB device enumerated, no storage driver message seen"
+    if any("udc" in u or "gadget" in u for u in facts.get("usb", [])):
+        return "device/gadget controller messages present"
+    if facts.get("pwkvos_marks"):
+        return "no USB enumeration seen after marks: port may be device-only, unpowered, or driver missing"
+    return "unknown"
 
 
 def printable_ratio(data: bytes) -> float:
@@ -128,6 +148,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         ev.log(f"WARNING printable ratio {result['printable_ratio']} -> baud rate probably wrong")
     for key, vals in result["facts"].items():
         ev.log(f"{key:<16} {vals[0]}" + (f"  (+{len(vals) - 1} more)" if len(vals) > 1 else ""))
+    ev.log(f"usb role hint: {result['usb_role_hint']}")
     for p in result.get("partitions_from_cmdline", []):
         ev.log(f"partition {p['name']:<12} offset=0x{p['offset']:08x} size={p['size']}")
     ev.finish(result, vars(args))

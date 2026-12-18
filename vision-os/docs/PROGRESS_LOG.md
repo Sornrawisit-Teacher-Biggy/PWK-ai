@@ -19,3 +19,9 @@
 - ผู้ใช้ยืนยันว่ามีพอร์ต USB 2.0 → H-013 บางส่วนเป็น C
 - เพิ่ม `docs/USB_ANALYSIS.md`: บทบาท Host/Device, U-Boot, เส้นทางอัปเกรด L0–L5, การทดสอบ U-1..U-4, ข้อห้าม
 - เสนอ A-002 (เสียบ USB stick เปล่าระหว่างบันทึก UART) รออนุมัติ
+
+## 2026-12-18 — อนุมัติ A-002 (USB stick เปล่าระหว่างบันทึก UART)
+- บันทึก A-002 ใน `docs/APPROVALS.md` พร้อมสิ่งที่ไม่ครอบคลุม
+- `Capture-UartLog.ps1`: ปุ่ม I/R/M ใส่เครื่องหมายเวลาใน log + `marks.csv` (ฝั่ง PC เท่านั้น)
+- `bootlog`: จับ usb hotplug/usb-storage/scsi/FAT-fs และสรุป `usb_role_hint`; tests 21 รายการผ่าน
+- เพิ่มขั้นตอน U-2 และตารางอ่านผลใน `docs/USB_ANALYSIS.md` §6

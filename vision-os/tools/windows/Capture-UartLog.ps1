@@ -1,5 +1,5 @@
 <#
-  PWK Vision OS - capture the UART boot log, LISTEN ONLY (approved 2026-12-18, see docs/APPROVALS.md).
+  PWK Vision OS - capture the UART boot log, LISTEN ONLY (approvals A-001/A-002, see docs/APPROVALS.md).
 
   Wiring (power OFF while connecting):
     adapter GND -> board G
@@ -12,6 +12,11 @@
     powershell -ExecutionPolicy Bypass -File .\Capture-UartLog.ps1            # lists COM ports
     powershell -ExecutionPolicy Bypass -File .\Capture-UartLog.ps1 -Port COM5 -Baud 115200 -Seconds 120
   Start the script FIRST, then plug in the device's 12 V power.
+
+  Event markers (PC-side only, never sent to the device): while capturing press
+    I = USB stick inserted   R = USB stick removed   M = generic mark
+  Each key writes "### PWKVOS-MARK <label> <elapsed s> ###" into uart_log.txt and marks.csv.
+  For test U-2 (approval A-002) use -Seconds 300.
 
   This script only reads. It never calls Write() on the port, keeps DTR/RTS off,
   and with adapter TX unconnected nothing can reach the device anyway.
@@ -47,6 +52,12 @@ $sp.RtsEnable = $false
 $sp.ReadTimeout = 500
 $raw = [System.IO.File]::Open($rawPath, [System.IO.FileMode]::CreateNew)
 $total = 0
+$latin = [System.Text.Encoding]::GetEncoding(28591)
+$text = New-Object System.Text.StringBuilder
+$marks = New-Object System.Collections.Generic.List[string]
+$marks.Add("elapsed_s,label,byte_offset")
+$started = Get-Date
+$labels = @{ "I" = "USB_INSERTED"; "R" = "USB_REMOVED"; "M" = "MARK" }
 try {
   $sp.Open()
   Write-Host "Listening on $Port @ $Baud 8N1 for $Seconds s. Power on the device now." -ForegroundColor Cyan
@@ -58,9 +69,21 @@ try {
       $got = $sp.Read($buf, 0, [Math]::Min($n, $buf.Length))
       $raw.Write($buf, 0, $got)
       $total += $got
-      Write-Host -NoNewline ([System.Text.Encoding]::GetEncoding(28591).GetString($buf, 0, $got))
+      $chunk = $latin.GetString($buf, 0, $got)
+      [void]$text.Append($chunk)
+      Write-Host -NoNewline $chunk
     } else {
       Start-Sleep -Milliseconds 50
+    }
+    while ([Console]::KeyAvailable) {
+      $key = [Console]::ReadKey($true).KeyChar.ToString().ToUpper()
+      if ($labels.ContainsKey($key)) {
+        $el = [Math]::Round(((Get-Date) - $started).TotalSeconds, 1)
+        $line = "`r`n### PWKVOS-MARK $($labels[$key]) t=${el}s ###`r`n"
+        [void]$text.Append($line)
+        $marks.Add("$el,$($labels[$key]),$total")
+        Write-Host $line -ForegroundColor Magenta
+      }
     }
   }
 } finally {
@@ -69,7 +92,8 @@ try {
 }
 
 $bytes = [System.IO.File]::ReadAllBytes($rawPath)
-[System.IO.File]::WriteAllText($txtPath, [System.Text.Encoding]::GetEncoding(28591).GetString($bytes))
+[System.IO.File]::WriteAllText($txtPath, $text.ToString(), $latin)
+$marks | Set-Content -Encoding ASCII (Join-Path $out "marks.csv")
 $printable = ($bytes | Where-Object { ($_ -ge 32 -and $_ -le 126) -or $_ -eq 9 -or $_ -eq 10 -or $_ -eq 13 }).Count
 $ratio = if ($bytes.Length) { [Math]::Round($printable / $bytes.Length, 3) } else { 0 }
 @{ port = $Port; baud = $Baud; seconds = $Seconds; bytes = $total; printable_ratio = $ratio;
