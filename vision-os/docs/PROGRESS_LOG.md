@@ -32,3 +32,4 @@
 - ไม่พบชิป flash ด้านบน; ป้ายขั้ว I/O อ่านได้บางส่วน
 - เพิ่ม `docs/BOARD_ANALYSIS.md` และ `docs/PWK_FIRMWARE_ROADMAP.md`
 - ภาพด้านหลังบอร์ด: eMMC Samsung KLMAG1JETD-B041 16 GB, ฟุตพริ้นต์ SPI ว่าง, ชื่อบอร์ด HC909-SM-MAIN-REV1.0 → H-004 เป็น C; ปรับ BACKUP_RECOVERY_PLAN (Phase C-eMMC) และ roadmap
+- 2026-12-30: บันทึก A-003 (อนุมัติหลักการแฟลชระยะไกล มีผลเมื่อผ่าน Gate); ตรวจช่องทางรีโมต: มีเพียง MacBook ที่ไม่ได้อยู่วง LAN ของเครื่อง → ยังเข้าถึงเครื่องไม่ได้
