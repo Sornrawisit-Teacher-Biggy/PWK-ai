@@ -21,6 +21,8 @@
 - ด้านหลังบอร์ด: **storage = eMMC Samsung KLMAG1JETD 16 GB (C)** → ปรับแผน backup จาก SPI เป็น eMMC
 - แผนอัปโหลดโปรแกรมเวอร์ชัน PWK P0–P4 (`docs/PWK_FIRMWARE_ROADMAP.md`)
 
+- **ADR-0004: เลือกใช้มินิพีซีขับจอ LCD และลำโพงเดิม** บอร์ดเดิมเป็นกล้อง RTSP อย่างเดียว ไม่แฟลช
+
 ## Tests
 - `python -m unittest discover -s tests -v` → 21 tests OK (mock HTTP/RTSP/TCP บน 127.0.0.1)
 - ครอบคลุม: ปฏิเสธ IP สาธารณะ, ไม่เคย POST, ไม่เรียก URL reboot/upgrade/reset/calibrate/set*, ฟอร์มอันตรายถูก flag รวมถึง hidden `cmd=sysreset`, RTSP digest auth + หยุดส่งรหัสหลังล้มเหลว, ONVIF ปฏิเสธ operation ที่ไม่ใช่ Get*, parse boot log/mtdparts, uImage CRC/squashfs, backup receive+verify
