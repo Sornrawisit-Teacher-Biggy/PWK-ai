@@ -31,3 +31,4 @@
 - อ่าน marking SoC `Hi3516 DRBCV300` → H-001 เป็น C; พบ PHY IP101GR
 - ไม่พบชิป flash ด้านบน; ป้ายขั้ว I/O อ่านได้บางส่วน
 - เพิ่ม `docs/BOARD_ANALYSIS.md` และ `docs/PWK_FIRMWARE_ROADMAP.md`
+- ภาพด้านหลังบอร์ด: eMMC Samsung KLMAG1JETD-B041 16 GB, ฟุตพริ้นต์ SPI ว่าง, ชื่อบอร์ด HC909-SM-MAIN-REV1.0 → H-004 เป็น C; ปรับ BACKUP_RECOVERY_PLAN (Phase C-eMMC) และ roadmap

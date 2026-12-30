@@ -21,6 +21,7 @@ sec "memory";        cat_if /proc/meminfo; run free
 sec "cmdline";       cat_if /proc/cmdline
 sec "mtd";           cat_if /proc/mtd
 sec "partitions";    cat_if /proc/partitions
+sec "emmc";          for d in /sys/block/mmcblk*; do [ -d "$d" ] && { echo "--- $d size=$(cat $d/size 2>/dev/null)"; cat_if $d/device/name $d/device/manfid $d/device/type $d/device/fwrev; ls $d 2>/dev/null; }; done; run ls -la /dev/block/by-name 2>/dev/null
 sec "mounts";        run mount; run df -h 2>/dev/null || run df
 sec "modules";       cat_if /proc/modules
 sec "ko dirs";       for d in /ko /komod /lib/modules /usr/lib/modules /mnt/ko /app/ko; do [ -d "$d" ] && run ls -la "$d"; done

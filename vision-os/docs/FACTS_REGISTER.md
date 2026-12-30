@@ -74,7 +74,7 @@
 | H-001 | SoC | HiSilicon Hi3516DV300 (marking `Hi3516 DRBCV300 DP9BG2015 2016-CN 07`) | **C** | ภาพถ่ายอัลบั้ม 2026-12-30 (`docs/BOARD_ANALYSIS.md`); ยืนยันซ้ำด้วย boot log |
 | H-002 | CPU | Cortex-A7 dual-core ~900 MHz, NNIE ~1 TOPS | H | ขึ้นกับ H-001 |
 | H-003 | RAM | Micron 2 ตัว, marking 9VE72 / D9PXW / QP38 | C (marking) / U (ความจุ/ชนิด) | ถอดรหัส FBGA ที่เว็บ Micron; ยืนยันด้วย `DRAM:` ใน U-Boot และ `MemTotal` |
-| H-004 | Flash | ไม่พบชิป flash ด้านบนบอร์ด → อยู่ด้านหลัง | U | ขอภาพด้านหลัง PCB + `/proc/mtd` |
+| H-004 | Storage | **Samsung KLMAG1JETD-B041 eMMC 5.1 16 GB** (ด้านหลังบอร์ด); ฟุตพริ้นต์ SPI 8 ขาไม่ได้ติดตั้ง | **C** | ภาพด้านหลัง 2026-12-30; ยืนยันพาร์ทิชันด้วย boot log / `/proc/partitions` |
 | H-005 | Ethernet magnetics | PPT PM44-11BP (20120) | C | ภาพ PCB |
 | H-006 | Relay | NEXEM UD2-4.5NU, COM/NO | C | ภาพ PCB (น่าจะใช้สั่งประตู/ไม้กั้น) |
 | H-007 | บอร์ดกล้อง | ใกล้เคียง HC909-SM-S327-REV1.0 850E | H | ถ่ายภาพยืนยันตัวอักษรอีกครั้ง; "850" อาจหมายถึง IR 850 nm (H) |
@@ -90,6 +90,9 @@
 | H-017 | ระดับ logic UART | 3.3 V หรือ 1.8 V | U | วัด TX idle เทียบ G |
 | H-018 | Terminal block: WG, G, 12V, D1 | Wiegand + 12V | H | WG = Wiegand (ระบบประตู) — ห้ามจ่ายไฟเข้าจนรู้ pinout |
 | H-020 | Ethernet PHY | IC Plus IP101GR (QFN-32) | **C** | ภาพถ่าย 2026-12-30 |
+| H-023 | ชื่อบอร์ดหลัก | `HC909-SM-MAIN-REV1.0 849B` | **C** | ภาพด้านหลัง |
+| H-024 | DRAM | DDR3 (แพดไฟ 1V5) | H | boot log ของ U-Boot |
+| H-025 | ชิ้นกลมสายแดงดำ ด้านหลัง | แบตเตอรี่ RTC หรือบัซเซอร์ | H | วัดแรงดันขณะปิดเครื่อง |
 | H-021 | ขั้ว I/O 10 ขา | GND, AL?, GND, ?A, ?E, D0?, D1, NC, COM, NO (alarm / RS-485? / Wiegand / รีเลย์) | H | ป้ายบางตัวถูกบัง |
 | H-022 | ลำโพง | กล่องสีดำมุมล่างซ้ายตัวถัง สายแดงดำ | H | ภาพ |
 | H-019 | Heatsink | ต้องติดกลับก่อนเปิดใช้นาน | C | handover §10 |
@@ -113,4 +116,5 @@
 | 2026-12-18 | ทั้งหมด | สร้างทะเบียน | Handover + ภาพหน้าจอ 3 ภาพ |
 | 2026-12-30 | H-001 | H → C | ภาพ marking SoC |
 | 2026-12-30 | H-020 | ใหม่ → C | ภาพ IP101GR |
+| 2026-12-30 | H-004 | U → C | ภาพ eMMC KLMAG1JETD |
 | 2026-12-18 | H-013 | U → C (มีพอร์ต USB 2.0) | ผู้ใช้แจ้ง |

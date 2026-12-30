@@ -10,7 +10,7 @@
 | **UART (T/R/G)** | ดู boot log, เข้า U-Boot/shell, โหมดเบิร์นของ BootROM | แพดมีป้ายชัด | ต่ำ (ฟังอย่างเดียว) → สูงขึ้นเมื่อส่งคำสั่ง |
 | **Ethernet (IP101GR)** | Web updater เดิม, RTSP, TFTP จาก U-Boot, ส่งไฟล์ใน Linux | PHY มาตรฐาน | ต่ำ (อ่าน) / สูง (เขียน) |
 | **USB 2.0** | แฟลชไดรฟ์ (ถ้าเป็น Host), gadget (ถ้าเป็น Device) | ป้าย G/DM/DP/V | รอผลทดสอบ U-1/U-2 |
-| **SPI programmer** | อ่าน/เขียนชิป flash โดยตรง (ถ้าเป็น SPI NOR) | ยังไม่เห็นชิป | ต้องถอดหรือหนีบคลิป |
+| **eMMC 16 GB** (Samsung KLMAG1JETD) | ที่เก็บ OS ทั้งหมด; มีพื้นที่ว่างพอวาง PWK แบบพาร์ทิชันแยก | ภาพด้านหลัง (C) | ไม่มีคลิป SPI; อ่านระดับต่ำได้ทาง U-Boot หรือ ISP |
 
 ## 2. รูปแบบ "PWK Vision OS" ที่เสนอ
 
@@ -39,7 +39,7 @@
 | P0 | ใช้ firmware เดิมเป็นกล้อง IP ให้ PWK-HAI (RTSP) | ไม่ | ผล Step 3 |
 | P1 | รัน `pwk-vision-agent` จาก RAM/USB ผ่าน shell บน OS เดิม (ปิดแอปเดิมไม่ได้ → ใช้เฉพาะส่วนที่ไม่ชน) | ไม่ | มี shell + toolchain ตรง libc + อนุมัติ |
 | P2 | บูต kernel+rootfs ของ PWK เข้า RAM ผ่าน U-Boot `tftpboot` (Ethernet) แล้ว `bootm` — flash เดิมไม่ถูกแตะ | ไม่ | หยุด U-Boot ได้ (ต้องอนุมัติการต่อ TX) + backup ครบ |
-| P3 | เขียน rootfs/app ของ PWK ลง partition แอป, เก็บ U-Boot และค่า calibration เดิม | ใช่ (บางส่วน) | Gate 7 ข้อ + พิสูจน์ recovery |
+| P3 | เขียน rootfs/app ของ PWK ลง**พื้นที่ว่างของ eMMC** (dual-boot) โดยไม่แตะพาร์ทิชันเดิม, เก็บ U-Boot และค่า calibration เดิม | ใช่ (บางส่วน) | Gate 7 ข้อ + พิสูจน์ recovery |
 | P4 | เขียน image PWK ทั้งชุด | ใช่ (ทั้งหมด) | Gate + recovery อย่างน้อย 2 ทาง |
 
 **P2 คือหัวใจของการพัฒนา:** ทดสอบ OS ของ PWK ได้ไม่จำกัดครั้ง รีบูตแล้วเครื่องกลับเป็นระบบเดิมเสมอ
@@ -56,7 +56,7 @@
 | ค่าเฉพาะเครื่อง | MAC, serial, calibration อุณหภูมิ | ต้องคงไว้ |
 
 ## 5. ลำดับงานถัดไป (ทำได้ทันทีโดยไม่เสี่ยง)
-1. ขอภาพด้านหลังบอร์ด → ระบุชิป flash
+1. ~~ระบุชิป flash~~ → eMMC 16 GB (เสร็จ)
 2. บันทึก boot log (A-001) → ยืนยัน U-Boot, kernel, partition, เซนเซอร์, จอ
 3. ทดสอบ USB (A-002)
 4. ตั้ง build environment ฝั่ง PC: toolchain + โปรแกรม "hello" ARMv7 (ทำใน repo ได้เลย ไม่แตะเครื่อง)

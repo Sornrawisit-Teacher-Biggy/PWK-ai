@@ -18,6 +18,7 @@
 - `Capture-UartLog.ps1` มีปุ่ม I/R/M ทำเครื่องหมายเวลาเสียบ/ถอดฝั่ง PC; `bootlog` สรุป `usb_role_hint`
 
 - วิเคราะห์ภาพบอร์ด 13 ภาพ: **SoC = Hi3516DV300 (C)**, PHY = IP101GR (C), แผนผังขั้วต่อ (`docs/BOARD_ANALYSIS.md`)
+- ด้านหลังบอร์ด: **storage = eMMC Samsung KLMAG1JETD 16 GB (C)** → ปรับแผน backup จาก SPI เป็น eMMC
 - แผนอัปโหลดโปรแกรมเวอร์ชัน PWK P0–P4 (`docs/PWK_FIRMWARE_ROADMAP.md`)
 
 ## Tests
@@ -31,7 +32,7 @@
 
 ## สิ่งที่ต้องการจากเจ้าของโครงการ
 1. รันขั้น 1–4 (`Run-SafeSurvey.ps1`) แล้วส่ง zip ของ `evidence/` ผ่านช่องทางส่วนตัว
-2. ภาพด้านหลังบอร์ดหลัก (หาชิป flash), ป้ายขั้ว I/O 10 ขาแบบตรงหน้า, สาย LCD + ป้ายหลังจอ, ด้านหน้าบอร์ดกล้อง
+2. ป้ายขั้ว I/O 10 ขาแบบตรงหน้า, สาย LCD + ป้ายหลังจอ, ด้านหน้าบอร์ดกล้อง
 3. ผลวัดแรงดันแพด T/R/G และขา V ของ USB (`docs/HARDWARE_INSPECTION.md` §2–3)
 4. วัดแรงดันแพด T/R แล้วบันทึก boot log ด้วย `Capture-UartLog.ps1` (อนุมัติแล้ว A-001) และทดสอบ U-1/U-2 ตาม `docs/USB_ANALYSIS.md` §6 (A-002) ส่งโฟลเดอร์ `evidence/<…>_uart_*` กลับมา
 
