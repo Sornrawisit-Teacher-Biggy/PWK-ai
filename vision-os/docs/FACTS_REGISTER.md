@@ -71,16 +71,16 @@
 
 | ID | รายการ | ค่า | สถานะ | วิธียืนยัน |
 |---|---|---|---|---|
-| H-001 | SoC | HiSilicon Hi3516DV300 | H | อ่านจากภาพ; ยืนยันด้วย boot log / `/proc/cpuinfo` / `/proc/umap` |
+| H-001 | SoC | HiSilicon Hi3516DV300 (marking `Hi3516 DRBCV300 DP9BG2015 2016-CN 07`) | **C** | ภาพถ่ายอัลบั้ม 2026-12-30 (`docs/BOARD_ANALYSIS.md`); ยืนยันซ้ำด้วย boot log |
 | H-002 | CPU | Cortex-A7 dual-core ~900 MHz, NNIE ~1 TOPS | H | ขึ้นกับ H-001 |
 | H-003 | RAM | Micron 2 ตัว, marking 9VE72 / D9PXW / QP38 | C (marking) / U (ความจุ/ชนิด) | ถอดรหัส FBGA ที่เว็บ Micron; ยืนยันด้วย `DRAM:` ใน U-Boot และ `MemTotal` |
-| H-004 | Flash | ไม่ทราบ | U | ดูด้านหลัง PCB (SOIC-8/WSON-8 = SPI NOR/NAND, TSOP-48 = NAND, BGA-153 = eMMC) + `/proc/mtd` |
+| H-004 | Flash | ไม่พบชิป flash ด้านบนบอร์ด → อยู่ด้านหลัง | U | ขอภาพด้านหลัง PCB + `/proc/mtd` |
 | H-005 | Ethernet magnetics | PPT PM44-11BP (20120) | C | ภาพ PCB |
 | H-006 | Relay | NEXEM UD2-4.5NU, COM/NO | C | ภาพ PCB (น่าจะใช้สั่งประตู/ไม้กั้น) |
 | H-007 | บอร์ดกล้อง | ใกล้เคียง HC909-SM-S327-REV1.0 850E | H | ถ่ายภาพยืนยันตัวอักษรอีกครั้ง; "850" อาจหมายถึง IR 850 nm (H) |
 | H-008 | จุดไฟบอร์ดย่อย | 1V2, 1V8, 2V9 | C | silkscreen |
 | H-009 | สายแพ FFC 20/40 | — | C (silkscreen) / U (pitch, pinout) | นับขา + วัด pitch |
-| H-010 | จอ LCD | รุ่น/ความละเอียด/interface ไม่ทราบ | U | อ่านรหัสบนสายแพ/ด้านหลัง panel; `/sys/class/graphics/fb0/virtual_size`, `/proc/umap/vo` |
+| H-010 | จอ LCD | FFC สีน้ำตาล ต่อตรงกับ SoC (ไม่มีชิปแปลงสัญญาณ) → MIPI-DSI หรือ RGB | H | นับขา FFC + `/proc/umap/vo` |
 | H-011 | Touch | คอนเนกเตอร์ CTP ไม่ติดตั้ง | H | ตรวจด้วยตา + `/dev/input` |
 | H-012 | Audio | SPK_L, SPK_R, MIC, ลำโพงภายใน | C (silkscreen) | `/proc/umap/ai`, `/proc/umap/ao` |
 | H-013 | USB | พอร์ต USB 2.0 ออกภายนอก (ผู้ใช้ยืนยัน), ป้าย G/DM/DP/V | C (มีพอร์ต) / U (Host/Device, แรงดัน, driver) | วัด V ตอนเปิดเครื่อง; `/sys/class/udc`; ดู `docs/USB_ANALYSIS.md` |
@@ -89,6 +89,9 @@
 | H-016 | UART | แพด T/R/G ใกล้ MIC/CPU | H | วัดแรงดัน (ดู HARDWARE_INSPECTION.md §2) |
 | H-017 | ระดับ logic UART | 3.3 V หรือ 1.8 V | U | วัด TX idle เทียบ G |
 | H-018 | Terminal block: WG, G, 12V, D1 | Wiegand + 12V | H | WG = Wiegand (ระบบประตู) — ห้ามจ่ายไฟเข้าจนรู้ pinout |
+| H-020 | Ethernet PHY | IC Plus IP101GR (QFN-32) | **C** | ภาพถ่าย 2026-12-30 |
+| H-021 | ขั้ว I/O 10 ขา | GND, AL?, GND, ?A, ?E, D0?, D1, NC, COM, NO (alarm / RS-485? / Wiegand / รีเลย์) | H | ป้ายบางตัวถูกบัง |
+| H-022 | ลำโพง | กล่องสีดำมุมล่างซ้ายตัวถัง สายแดงดำ | H | ภาพ |
 | H-019 | Heatsink | ต้องติดกลับก่อนเปิดใช้นาน | C | handover §10 |
 
 ## 6. ระบบปฏิบัติการ / ซอฟต์แวร์
@@ -108,4 +111,6 @@
 | วันที่ | ID | จาก → ถึง | หลักฐาน |
 |---|---|---|---|
 | 2026-12-18 | ทั้งหมด | สร้างทะเบียน | Handover + ภาพหน้าจอ 3 ภาพ |
+| 2026-12-30 | H-001 | H → C | ภาพ marking SoC |
+| 2026-12-30 | H-020 | ใหม่ → C | ภาพ IP101GR |
 | 2026-12-18 | H-013 | U → C (มีพอร์ต USB 2.0) | ผู้ใช้แจ้ง |

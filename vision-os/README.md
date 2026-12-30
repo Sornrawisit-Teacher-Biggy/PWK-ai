@@ -19,6 +19,8 @@ vision-os/
 │   ├── HARDWARE_INSPECTION.md ขั้นตอนตรวจ flash, UART, USB, ไฟ, จอ, กล้อง
 │   ├── OS_FIRMWARE_SDK.md     แผนวิเคราะห์ boot chain, ABI, MPP SDK, ไฟล์ firmware
 │   ├── BACKUP_RECOVERY_PLAN.md Phase A–E และ Gate ก่อนแก้ไขเครื่อง
+│   ├── BOARD_ANALYSIS.md      ผลอ่านชิป/ขั้วต่อจากภาพบอร์ด
+│   ├── PWK_FIRMWARE_ROADMAP.md แผนอัปโหลดโปรแกรมเวอร์ชัน PWK (P0–P4)
 │   ├── USB_ANALYSIS.md        เส้นทางเชื่อมต่อ/อัปเกรด/เขียนโปรแกรมผ่าน USB (L0–L5)
 │   ├── ARCHITECTURE.md        เส้นทางเชื่อมกับ PWK-HAI + ความเสี่ยง
 │   ├── PROGRESS_LOG.md        บันทึกความคืบหน้า

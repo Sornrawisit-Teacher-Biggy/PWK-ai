@@ -1,5 +1,5 @@
 # PWK Vision OS — Project Status
-- Updated: 2026-12-18 (18 ธ.ค. 2569)
+- Updated: 2026-12-30
 - Active phase: **Phase A — สำรวจแบบ read-only** (ยังไม่ได้รันกับเครื่องจริง)
 - Approvals: A-001 ต่อ UART ฟังอย่างเดียว (RX+GND); A-002 เสียบแฟลชไดรฟ์เปล่าระหว่างบันทึก UART — 2026-12-18 (`docs/APPROVALS.md`)
 - Git: branch `claude/blissful-meitner-wr4xv0`, โฟลเดอร์ `vision-os/`
@@ -17,6 +17,9 @@
 - วิเคราะห์เส้นทาง USB 2.0 (`docs/USB_ANALYSIS.md`) พร้อมขั้นตอน U-2 — ยังไม่ได้ทดสอบกับเครื่อง
 - `Capture-UartLog.ps1` มีปุ่ม I/R/M ทำเครื่องหมายเวลาเสียบ/ถอดฝั่ง PC; `bootlog` สรุป `usb_role_hint`
 
+- วิเคราะห์ภาพบอร์ด 13 ภาพ: **SoC = Hi3516DV300 (C)**, PHY = IP101GR (C), แผนผังขั้วต่อ (`docs/BOARD_ANALYSIS.md`)
+- แผนอัปโหลดโปรแกรมเวอร์ชัน PWK P0–P4 (`docs/PWK_FIRMWARE_ROADMAP.md`)
+
 ## Tests
 - `python -m unittest discover -s tests -v` → 21 tests OK (mock HTTP/RTSP/TCP บน 127.0.0.1)
 - ครอบคลุม: ปฏิเสธ IP สาธารณะ, ไม่เคย POST, ไม่เรียก URL reboot/upgrade/reset/calibrate/set*, ฟอร์มอันตรายถูก flag รวมถึง hidden `cmd=sysreset`, RTSP digest auth + หยุดส่งรหัสหลังล้มเหลว, ONVIF ปฏิเสธ operation ที่ไม่ใช่ Get*, parse boot log/mtdparts, uImage CRC/squashfs, backup receive+verify
@@ -28,7 +31,7 @@
 
 ## สิ่งที่ต้องการจากเจ้าของโครงการ
 1. รันขั้น 1–4 (`Run-SafeSurvey.ps1`) แล้วส่ง zip ของ `evidence/` ผ่านช่องทางส่วนตัว
-2. ภาพถ่ายด้านหลัง PCB, ชิป flash, รหัสจอ/สายแพ, บอร์ดกล้อง (ตัวอักษรชัด)
+2. ภาพด้านหลังบอร์ดหลัก (หาชิป flash), ป้ายขั้ว I/O 10 ขาแบบตรงหน้า, สาย LCD + ป้ายหลังจอ, ด้านหน้าบอร์ดกล้อง
 3. ผลวัดแรงดันแพด T/R/G และขา V ของ USB (`docs/HARDWARE_INSPECTION.md` §2–3)
 4. วัดแรงดันแพด T/R แล้วบันทึก boot log ด้วย `Capture-UartLog.ps1` (อนุมัติแล้ว A-001) และทดสอบ U-1/U-2 ตาม `docs/USB_ANALYSIS.md` §6 (A-002) ส่งโฟลเดอร์ `evidence/<…>_uart_*` กลับมา
 

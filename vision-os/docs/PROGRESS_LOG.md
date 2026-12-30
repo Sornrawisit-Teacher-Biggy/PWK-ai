@@ -25,3 +25,9 @@
 - `Capture-UartLog.ps1`: ปุ่ม I/R/M ใส่เครื่องหมายเวลาใน log + `marks.csv` (ฝั่ง PC เท่านั้น)
 - `bootlog`: จับ usb hotplug/usb-storage/scsi/FAT-fs และสรุป `usb_role_hint`; tests 21 รายการผ่าน
 - เพิ่มขั้นตอน U-2 และตารางอ่านผลใน `docs/USB_ANALYSIS.md` §6
+
+## 2026-12-30 — วิเคราะห์อัลบั้มภาพบอร์ด
+- เพิ่มโดเมน Google Photos ใน environment (ผู้ใช้อนุมัติ) และดาวน์โหลดภาพ 13 ภาพ (เก็บนอก git)
+- อ่าน marking SoC `Hi3516 DRBCV300` → H-001 เป็น C; พบ PHY IP101GR
+- ไม่พบชิป flash ด้านบน; ป้ายขั้ว I/O อ่านได้บางส่วน
+- เพิ่ม `docs/BOARD_ANALYSIS.md` และ `docs/PWK_FIRMWARE_ROADMAP.md`
